@@ -4,7 +4,7 @@ export type LampId = 'lampu1' | 'lampu2';
 
 export type LampPowerState = 'ON' | 'OFF';
 
-export type DashboardTab = 'control' | 'hardware' | 'simulator';
+export type DashboardTab = 'control' | 'simulation' | 'schedule' | 'hardware' | 'simulator';
 
 export interface LampStatus {
   state: LampPowerState | null;
@@ -48,4 +48,32 @@ export interface HardwareConfig {
   pinLamp1: string;
   pinLamp2: string;
   pinDht: string;
+}
+
+export type ScheduleTarget = 'lampu1' | 'lampu2' | 'all';
+
+export interface LampSchedule {
+  id: string;
+  label: string;
+  target: ScheduleTarget;
+  action: LampPowerState;
+  time: string; // 24-hour "HH:MM"
+  days: number[]; // 0 (Minggu) .. 6 (Sabtu)
+  enabled: boolean;
+  lastTriggeredKey: string | null;
+}
+
+export interface CountdownTimer {
+  id: string;
+  target: ScheduleTarget;
+  action: LampPowerState;
+  durationMinutes: number;
+  endsAt: number;
+}
+
+export interface ScheduleExecutionLog {
+  id: string;
+  timestamp: string;
+  message: string;
+  success: boolean;
 }

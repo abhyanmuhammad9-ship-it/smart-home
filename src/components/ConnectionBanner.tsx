@@ -1,5 +1,7 @@
 import {
   AlertCircle,
+  Box,
+  Clock,
   Cpu,
   LayoutDashboard,
   Loader2,
@@ -24,6 +26,8 @@ interface ConnectionBannerProps {
 
 const TABS: {id: DashboardTab; label: string; icon: typeof LayoutDashboard}[] = [
   {id: 'control', label: 'Kontrol & Suhu', icon: LayoutDashboard},
+  {id: 'simulation', label: 'Simulasi 3D', icon: Box},
+  {id: 'schedule', label: 'Jadwal & Timer', icon: Clock},
   {id: 'hardware', label: 'Kode & Wiring', icon: Cpu},
   {id: 'simulator', label: 'Simulator & Topik', icon: SlidersHorizontal},
 ];

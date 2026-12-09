@@ -51,6 +51,16 @@ export function useTheme() {
     };
   }, []);
 
+  const setThemeMode = useCallback((mode: ThemeMode) => {
+    setTheme(mode);
+    applyThemeClass(mode);
+    try {
+      window.localStorage.setItem(STORAGE_KEY_THEME, mode);
+    } catch {
+      // Ignore storage write errors
+    }
+  }, []);
+
   const toggleTheme = useCallback(() => {
     setTheme((prev) => {
       const next: ThemeMode = prev === 'dark' ? 'light' : 'dark';
@@ -68,5 +78,6 @@ export function useTheme() {
     theme,
     isDark: theme === 'dark',
     toggleTheme,
+    setThemeMode,
   };
 }
