@@ -1,0 +1,6 @@
+{
+  "name": "Panel Kontrol Smart Home",
+  "description": "Dasbor kontrol dan pemantauan perangkat rumah pintar (Lampu 1, Lampu 2, dan Suhu Ruangan) secara real-time berbasis protokol MQTT.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
